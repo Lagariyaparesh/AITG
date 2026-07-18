@@ -1,0 +1,104 @@
+<style>
+  .btn-search {
+    background-color: #ff385c;
+    color: #fff;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border: none;
+  }
+
+  .btn-search:hover {
+    background-color: #ff385c;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  }
+
+  .btn-search i {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+
+  .btn-inp {
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    text-align: left;
+    margin-right: 0.5rem;
+    border: 1px solid #ff385c;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md navbar-dark sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="/images/logo.png" alt="Logo" style="height: 45px; margin-right: 12px; border-radius: 50%;">
+      <span style="font-weight: 700; color: var(--primary-color);"> Intelligent Tourist Guide </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <!-- Main Navigation Links -->
+      <div class="navbar-nav me-auto mb-2 mb-lg-0 ms-4 gap-2 align-items-center">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/places">Explore</a>
+
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="blogDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Blog
+          </a>
+          <ul class="dropdown-menu border-0 shadow rounded-4 mt-2 p-2" aria-labelledby="blogDropdown">
+            <li><a class="dropdown-item rounded-3 py-2" href="/blogs"><i
+                  class="fa-solid fa-earth-asia me-2 text-primary"></i>Explore Blogs</a></li>
+            <% if (currUser) { %>
+              <li>
+                <hr class="dropdown-divider opacity-10">
+              </li>
+              <li><a class="dropdown-item rounded-3 py-2" href="/blogs/new"><i
+                    class="fa-solid fa-plus-circle me-2 text-success"></i>Add Blog</a></li>
+              <li><a class="dropdown-item rounded-3 py-2" href="/blogs/my-blogs"><i
+                    class="fa-solid fa-user-pen me-2 text-info"></i>My Blogs</a></li>
+              <% } %>
+          </ul>
+        </div>
+
+        <a class="nav-link" href="/packages">Packages</a>
+      </div>
+
+      <form class="d-flex mx-auto col-12 col-lg-4 mb-3 mb-lg-0 px-lg-3" action="/places" method="GET">
+        <input class="form-control btn-inp w-100" type="search" name="q" placeholder="Search destinations...">
+        <button class="btn btn-search text-nowrap" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>Search
+        </button>
+      </form>
+
+      <!-- User Auth Links -->
+      <div class="navbar-nav ms-auto align-items-center mb-3 mb-lg-0">
+        <% if (currUser) { %>
+          <div class="d-flex align-items-center gap-3">
+            <% if (currUser.role==='admin' ) { %>
+              <a class="nav-link fw-bold text-primary border-end pe-3" href="/admin">
+                <i class="fa-solid fa-gauge-high me-1"></i>Admin Dashboard
+              </a>
+              <% } else { %>
+                <a class="nav-link fw-bold" href="/my-requests">My Requests</a>
+                <% } %>
+                  <a class="nav-link fw-bold" href="/places/new">Add Place</a>
+                  <a class="nav-link text-danger fw-bold ms-2" href="/logout">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+                  </a>
+          </div>
+          <% } else { %>
+            <div class="d-flex align-items-center gap-2">
+              <a class="nav-link" href="/login">Login</a>
+              <a class="btn btn-primary rounded-pill px-4" href="/signup">Sign up</a>
+            </div>
+            <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

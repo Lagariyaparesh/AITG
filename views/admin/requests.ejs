@@ -1,0 +1,235 @@
+<% layout("/layouts/admin_boilerplate") %>
+
+    <div id="adminActionAlert" class="alert d-none alert-dismissible fade show" role="alert">
+        <span id="adminActionAlertText"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="data-table-container">
+                <div class="table-header flex-column flex-md-row gap-3">
+                    <h3 class="fw-bold">Place Requests</h3>
+
+                    <div class="d-flex flex-grow-1 justify-content-md-end gap-2 w-100 w-md-auto">
+                        <!-- Status Filter -->
+                        <form action="/admin/requests" method="GET" class="d-flex gap-2">
+                            <select name="status" class="form-select form-select-sm rounded-pill px-3"
+                                onchange="this.form.submit()">
+                                <option value="">All Status</option>
+                                <option value="Pending" <%=statusFilter==='Pending' ? 'selected' : '' %>>Pending
+                                </option>
+                                <option value="Approved" <%=statusFilter==='Approved' ? 'selected' : '' %>>Approved
+                                </option>
+                                <option value="Rejected" <%=statusFilter==='Rejected' ? 'selected' : '' %>>Rejected
+                                </option>
+                            </select>
+                            <input type="text" name="q" value="<%= searchField || '' %>"
+                                class="form-control form-control-sm rounded-pill px-3"
+                                placeholder="Search title/user...">
+                            <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Search</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Place Details</th>
+                                <th>Submitted By</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (items.length===0) { %>
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <p class="text-muted m-0">No matching requests found.</p>
+                                    </td>
+                                </tr>
+                                <% } %>
+                                    <% for (let item of items) { %>
+                                        <tr data-row-id="<%= item._id %>">
+                                            <td>
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <img src="<%= item.image.url %>" class="rounded-3 shadow-sm"
+                                                        style="width: 50px; height: 50px; object-fit: cover;">
+                                                    <div>
+                                                        <div class="fw-bold">
+                                                            <%= item.title %>
+                                                        </div>
+                                                        <div class="small text-muted"><i
+                                                                class="fa-solid fa-location-dot small"></i>
+                                                            <%= item.location %>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <img src="https://ui-avatars.com/api/?name=<%= item.author ? item.author.username : 'U' %>&background=random"
+                                                        class="rounded-circle" style="width: 24px; height: 24px;">
+                                                    <span class="small font-monospace">
+                                                        <%= item.author ? item.author.username : 'Anonymous' %>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td><span class="badge text-bg-light border shadow-sm">
+                                                    <%= item.category %>
+                                                </span></td>
+                                            <td class="status-cell">
+                                                <% if (item.status==='Pending' ) { %>
+                                                    <span class="badge-status badge-warning">Pending</span>
+                                                    <% } else if (item.status==='Approved' ) { %>
+                                                        <span class="badge-status badge-success">Approved</span>
+                                                        <% } else { %>
+                                                            <span class="badge-status badge-danger"
+                                                                style="background: #ffe5e5; color: #d63031;">Rejected</span>
+                                                            <% } %>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex gap-2 actions-cell">
+                                                    <% if (item.status==='Pending' ) { %>
+                                                        <button
+                                                            class="btn btn-sm btn-success rounded-pill px-3 approve-btn"
+                                                            data-id="<%= item._id %>" data-title="<%= item.title %>"
+                                                            onclick="approvePlace('<%= item._id %>', this)">
+                                                            Approve
+                                                        </button>
+                                                        <button
+                                                            class="btn btn-sm btn-danger rounded-pill px-3 reject-btn"
+                                                            data-id="<%= item._id %>" data-title="<%= item.title %>"
+                                                            onclick="rejectPlace('<%= item._id %>', this)">
+                                                            Reject
+                                                        </button>
+                                                        <% } else { %>
+                                                            <div class="d-flex flex-column gap-1">
+                                                                <% if (item.status === 'Approved') { %>
+                                                                    <span class="badge text-bg-success-subtle text-success border border-success-subtle rounded-pill px-2" style="font-size: 0.7rem;">
+                                                                        <i class="fa-solid fa-check-circle me-1"></i>Approved
+                                                                    </span>
+                                                                <% } else { %>
+                                                                    <span class="badge text-bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2" style="font-size: 0.7rem;">
+                                                                        <i class="fa-solid fa-times-circle me-1"></i>Rejected
+                                                                    </span>
+                                                                <% } %>
+                                                                <span class="text-muted" style="font-size: 0.65rem;">Action Complete</span>
+                                                            </div>
+                                                        <% } %>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showActionMessage(message, type = 'success') {
+            const alertBox = document.getElementById('adminActionAlert');
+            const alertText = document.getElementById('adminActionAlertText');
+
+            alertBox.className = `alert alert-${type} alert-dismissible fade show`;
+            alertBox.classList.remove('d-none');
+            alertText.textContent = message;
+        }
+
+        function renderStatusBadge(status) {
+            if (status === 'Approved') {
+                return '<span class="badge-status badge-success">Approved</span>';
+            }
+
+            if (status === 'Rejected') {
+                return '<span class="badge-status badge-danger" style="background: #ffe5e5; color: #d63031;">Rejected</span>';
+            }
+
+            return '<span class="badge-status badge-warning">Pending</span>';
+        }
+
+        function renderCompletedAction(status) {
+            if (status === 'Approved') {
+                return `
+                    <div class="d-flex flex-column gap-1">
+                        <span class="badge text-bg-success-subtle text-success border border-success-subtle rounded-pill px-2" style="font-size: 0.7rem;">
+                            <i class="fa-solid fa-check-circle me-1"></i>Approved
+                        </span>
+                        <span class="text-muted" style="font-size: 0.65rem;">Action Complete</span>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="d-flex flex-column gap-1">
+                    <span class="badge text-bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2" style="font-size: 0.7rem;">
+                        <i class="fa-solid fa-times-circle me-1"></i>Rejected
+                    </span>
+                    <span class="text-muted" style="font-size: 0.65rem;">Action Complete</span>
+                </div>
+            `;
+        }
+
+        function updateRowStatus(id, status) {
+            const row = document.querySelector(`[data-row-id="${id}"]`);
+
+            if (!row) {
+                return;
+            }
+
+            const statusCell = row.querySelector('.status-cell');
+            const actionsCell = row.querySelector('.actions-cell');
+
+            statusCell.innerHTML = renderStatusBadge(status);
+            actionsCell.innerHTML = renderCompletedAction(status);
+        }
+
+        async function handlePlaceAction(url, button, body = {}) {
+            button.disabled = true;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Request failed.');
+                }
+
+                updateRowStatus(result.place.id, result.place.status);
+                showActionMessage(result.message, 'success');
+                return true;
+            } catch (error) {
+                console.error('Admin approval error:', error);
+                button.disabled = false;
+                showActionMessage(error.message || 'Something went wrong.', 'danger');
+                return false;
+            }
+        }
+
+        async function approvePlace(id, button) {
+            await handlePlaceAction(`/admin/approve/${id}`, button);
+        }
+
+        async function rejectPlace(id, button) {
+            const title = button.getAttribute('data-title') || 'this place';
+            const reason = window.prompt(`Enter rejection reason for ${title}:`, '');
+
+            if (reason === null) {
+                return;
+            }
+
+            await handlePlaceAction(`/admin/reject/${id}`, button, { reason });
+        }
+    </script>

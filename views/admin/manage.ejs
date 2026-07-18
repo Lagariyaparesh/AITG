@@ -1,0 +1,103 @@
+<% layout("/layouts/admin_boilerplate") %>
+
+<div class="data-table-container">
+    <div class="table-header">
+        <h3 class="text-capitalize">Manage <%= type %></h3>
+        <% if (type !== 'users') { %>
+            <a href="/<%= type %>/new" class="btn-add">
+                <i class="fa-solid fa-plus me-2"></i> Add New <%= type.slice(0, -1) %>
+            </a>
+        <% } %>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <% if (type === 'places' || type === 'blogs') { %>
+                        <th>Name/Title</th>
+                        <th><%= type === 'places' ? 'Location' : 'Author' %></th>
+                    <% } else if (type === 'packages') { %>
+                        <th>Package Name</th>
+                        <th>Price</th>
+                    <% } else if (type === 'users') { %>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    <% } %>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% for (let item of items) { %>
+                <tr>
+                    <% if (type === 'places') { %>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="<%= (item.image && item.image.url) ? item.image.url : (item.images && item.images.length > 0 ? item.images[0].url : 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=100&q=60') %>" alt="<%= item.title %>" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+                                <span class="fw-600"><%= item.title %></span>
+                            </div>
+                        </td>
+                        <td><%= item.location %></td>
+                    <% } else if (type === 'blogs') { %>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="<%= (item.images && item.images.length > 0) ? item.images[0].url : (item.image && item.image.url ? item.image.url : 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=100&q=60') %>" alt="<%= item.title %>" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+                                <span class="fw-600"><%= item.title %></span>
+                            </div>
+                        </td>
+                        <td><%= item.author ? item.author.username : 'Unknown' %></td>
+                    <% } else if (type === 'packages') { %>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="<%= (item.image && item.image.url) ? item.image.url : (item.images && item.images.length > 0 ? item.images[0].url : 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=100&q=60') %>" alt="<%= item.title %>" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+                                <span class="fw-600"><%= item.title %></span>
+                            </div>
+                        </td>
+                        <td>₹<%= item.price %></td>
+                    <% } else if (type === 'users') { %>
+                        <td><%= item.username %></td>
+                        <td><%= item.email %></td>
+                        <td><span class="badge text-bg-<%= item.role === 'admin' ? 'danger' : 'info' %>"><%= item.role %></span></td>
+                    <% } %>
+
+                    <td>
+                        <% if (item.status === 'Approved' || item.status === 'Active' || (type === 'users' && item.role === 'admin')) { %>
+                            <span class="badge-status badge-success">Active</span>
+                        <% } else if (item.status === 'Pending') { %>
+                            <span class="badge-status badge-warning">Pending</span>
+                        <% } else if (item.status === 'Rejected') { %>
+                            <span class="badge-status badge-danger">Rejected</span>
+                        <% } else if (item.status === 'Inactive') { %>
+                            <span class="badge-status badge-danger">Inactive</span>
+                        <% } else { %>
+                            <span class="badge-status badge-success">Active</span>
+                        <% } %>
+                    </td>
+                    <td>
+                        <div class="action-btns">
+                            <% if (type !== 'users') { %>
+                                <a href="/<%= type %>/<%= item._id %>/edit" class="btn-action btn-edit" title="Edit"><i class="fa-solid fa-pen"></i></a>
+                                <% if (type === 'packages') { %>
+                                    <form method="POST" action="/packages/<%= item._id %>/toggle-status" style="display:inline;">
+                                        <button class="btn-action btn-edit" title="<%= item.status === 'Active' ? 'Deactivate' : 'Activate' %>">
+                                            <i class="fa-solid <%= item.status === 'Active' ? 'fa-toggle-off' : 'fa-toggle-on' %>"></i>
+                                        </button>
+                                    </form>
+                                <% } %>
+                                <form method="POST" action="/<%= type %>/<%= item._id %>?_method=DELETE" style="display:inline;">
+                                    <button class="btn-action btn-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            <% } else { %>
+                                <button class="btn-action btn-edit" title="Edit User"><i class="fa-solid fa-user-gear"></i></button>
+                                <button class="btn-action btn-delete" title="Deactivate"><i class="fa-solid fa-user-slash"></i></button>
+                            <% } %>
+                        </div>
+                    </td>
+                </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

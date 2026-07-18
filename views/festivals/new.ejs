@@ -1,0 +1,39 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+        <h2 class="text-center fw-bold mb-4">Add a New Festival</h2>
+        <form method="POST" action="/festivals" novalidate class="needs-validation" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="name" class="form-label">Festival Name</label>
+                <input name="festival[name]" placeholder="Enter festival name" type="text" class="form-control" required />
+                <div class="invalid-feedback">Please enter a name.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="festival[description]" placeholder="Enter short description" class="form-control" required></textarea>
+                <div class="invalid-feedback">Please enter a short description.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Upload Festival Image</label>
+                <input name="festival[image]" type="file" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input name="festival[location]" placeholder="Enter location (e.g., Kutch, Gujarat)" type="text" class="form-control" required />
+                <div class="invalid-feedback">Location should be valid.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="dates" class="form-label">Dates</label>
+                <input name="festival[dates]" placeholder="Enter dates (e.g., Oct 15 - Oct 24)" type="text" class="form-control" required />
+                <div class="invalid-feedback">Please enter festival dates.</div>
+            </div>
+
+            <button class="btn btn-primary w-100 mt-4">Add Festival</button>
+        </form>
+        <br><br>
+    </div>
+</div>

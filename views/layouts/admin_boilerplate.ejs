@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AITG</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Admin Styles -->
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-earth-americas"></i>
+            <span>AITG Admin</span>
+        </div>
+        <ul class="nav-links">
+            <li class="<%= page === 'dashboard' ? 'active' : '' %>">
+                <a href="/admin">
+                    <i class="fa-solid fa-gauge"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="<%= page === 'requests' ? 'active' : '' %>">
+                <a href="/admin/requests">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>Place Requests</span>
+                </a>
+            </li>
+            <li class="<%= page === 'places' ? 'active' : '' %>">
+                <a href="/admin/places">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Places</span>
+                </a>
+            </li>
+            <li class="<%= page === 'blogs' ? 'active' : '' %>">
+                <a href="/admin/blogs">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>Blogs</span>
+                </a>
+            </li>
+            <li class="<%= page === 'packages' ? 'active' : '' %>">
+                <a href="/admin/packages">
+                    <i class="fa-solid fa-box-archive"></i>
+                    <span>Packages</span>
+                </a>
+            </li>
+            <li class="<%= page === 'users' ? 'active' : '' %>">
+                <a href="/admin/users">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li>
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+            </li>
+            <li>
+                <a href="/">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Main Site</span>
+                </a>
+            </li>
+            <li>
+                <a href="/logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Top Nav -->
+        <header class="admin-top-nav">
+            <div>
+                <button class="btn d-lg-none" id="sidebarToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2 class="text-capitalize"><%= page %></h2>
+            </div>
+            <div class="user-profile">
+                <div class="text-end d-none d-md-block">
+                    <p class="m-0 fw-bold"><%= currUser ? currUser.username : 'Admin' %></p>
+                    <small class="text-muted">Super Admin</small>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=<%= currUser ? currUser.username : 'Admin' %>&background=6c5ce7&color=fff" alt="Profile">
+            </div>
+        </header>
+
+        <!-- Flash Messages -->
+        <%- include("../includes/flash.ejs") %>
+
+        <!-- Content Body -->
+        <%- body %>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Toggle for Mobile
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const bodyElement = document.body;
+
+        if(sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                bodyElement.classList.toggle('sidebar-open');
+            });
+        }
+    </script>
+</body>
+</html>

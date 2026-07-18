@@ -1,0 +1,139 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <!-- Package Content -->
+        <div class="col-lg-8 animate__animated animate__fadeIn">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/packages" class="text-danger text-decoration-none">Packages</a></li>
+                    <li class="breadcrumb-item active" aria-current="page"><%= package.title %></li>
+                </ol>
+            </nav>
+
+            <h1 class="fw-bold mb-4 display-5"><%= package.title %></h1>
+            
+            <div class="pkg-img-wrapper mb-5 rounded-4 shadow-sm" style="height: 500px;">
+                <img src="<%= (package.image && package.image.url) ? package.image.url : 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80' %>" alt="<%= package.title %>" class="w-100 h-100 object-fit-cover transition-img">
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-4 mb-5 p-4 bg-white rounded-4 shadow-sm">
+                <div class="d-flex align-items-center"><i class="fa-regular fa-clock fs-3 text-danger me-2"></i><div><small class="text-muted d-block">Duration</small><strong><%= package.duration %></strong></div></div>
+                <div class="vr mx-2 text-secondary opacity-25"></div>
+                <div class="d-flex align-items-center"><i class="fa-solid fa-map-location-dot fs-3 text-danger me-2"></i><div><small class="text-muted d-block">Covers</small><strong><%= package.places.length %> Places</strong></div></div>
+                <div class="vr mx-2 text-secondary opacity-25"></div>
+                <div class="d-flex align-items-center"><i class="fa-solid fa-layer-group fs-3 text-danger me-2"></i><div><small class="text-muted d-block">Category</small><strong><%= package.category %></strong></div></div>
+            </div>
+
+            <div class="mb-5">
+                <h3 class="fw-bold mb-3 section-title">Experience Overview</h3>
+                <p class="text-muted fs-5 lh-lg"><%= package.description %></p>
+            </div>
+
+            <div class="mb-5">
+                <h3 class="fw-bold mb-4 section-title">Destinations Covered</h3>
+                <div class="places-grid mb-5">
+                    <% for(let place of package.places) { %>
+                        <div class="place-badge shadow-sm"><i class="fa-solid fa-location-dot text-danger me-2"></i><%= place %></div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="itinerary-section mb-5">
+                <h3 class="fw-bold mb-4 border-bottom pb-4 section-title">Detailed Itinerary</h3>
+                <div class="itinerary-timeline">
+                    <% for(let item of package.itinerary) { %>
+                        <div class="itinerary-day animate__animated animate__fadeInUp">
+                            <div class="day-marker"></div>
+                            <span class="day-num">Day <%= item.day %></span>
+                            <h5 class="fw-bold fs-4 mb-2"><%= item.title %></h5>
+                            <p class="text-muted lh-base"><%= item.description %></p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="map-section mt-5 p-4 bg-white rounded-4 shadow-sm">
+                <h3 class="fw-bold mb-4 section-title">Tour Location Map</h3>
+                <div id="pkg-map" data-lat="<%= package.coordinates.lat %>" data-lng="<%= package.coordinates.lng %>" data-title="<%= package.title %>"></div>
+            </div>
+        </div>
+
+        <!-- Booking Sidebar -->
+        <div class="col-lg-4">
+            <div class="booking-card sticky-top animate__animated animate__fadeInRight" style="top: 100px;">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-muted fs-5">Starting from</span>
+                    <span class="badge bg-danger rounded-pill">Special Offer</span>
+                </div>
+                <div class="booking-price">₹<%= package.price.toLocaleString('en-IN') %> <small class="text-muted fs-6 fw-normal">/ person</small></div>
+                <div class="text-success small fw-bold mb-4"><i class="fa-solid fa-check-circle me-1"></i> Best Price Guaranteed</div>
+                
+                <hr class="my-4 opacity-50">
+
+                <h5 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-calendar-check me-2"></i>Book This Journey</h5>
+                <form action="/packages/<%= package._id %>/book" method="POST" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Full Name</label>
+                        <input type="text" name="booking[name]" class="form-control form-control-lg border-0 bg-light rounded-3" placeholder="John Doe" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Email Address</label>
+                        <input type="email" name="booking[email]" class="form-control form-control-lg border-0 bg-light rounded-3" placeholder="john@example.com" required>
+                    </div>
+                    <div class="row g-2 mb-4">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold text-muted text-uppercase">Travel Date</label>
+                            <input type="date" name="booking[bookingDate]" class="form-control form-control-lg border-0 bg-light rounded-3" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold text-muted text-uppercase">Group Size</label>
+                            <input type="number" name="booking[numberOfPeople]" class="form-control form-control-lg border-0 bg-light rounded-3" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger w-100 rounded-pill py-3 fw-bold shadow-lg transform-button">
+                        Reserve Now
+                    </button>
+                    <p class="text-center text-muted small mt-4 mb-0">
+                        <i class="fa-solid fa-lock me-1"></i> Secure Booking & No hidden charges
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const mapEl = document.getElementById('pkg-map');
+        if (mapEl) {
+            const lat = parseFloat(mapEl.dataset.lat);
+            const lng = parseFloat(mapEl.dataset.lng);
+            const title = mapEl.dataset.title;
+
+            var map = L.map('pkg-map').setView([lat, lng], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            L.marker([lat, lng]).addTo(map)
+                .bindPopup(`<strong class="text-danger">${title}</strong><br>Tour Starting Point`)
+                .openPopup();
+        }
+    });
+
+    // Form validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>

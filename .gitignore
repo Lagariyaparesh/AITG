@@ -1,0 +1,17 @@
+# Local secrets (never commit)
+.env
+.env.local
+.env.*.local
+
+# Logs and OS noise
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Optional
+node_modules/
+mongod.log
+scratch/
+data/
+
+

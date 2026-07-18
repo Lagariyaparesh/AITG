@@ -1,0 +1,77 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="blog-header">
+    <div class="container">
+        <h1 class="animate__animated animate__fadeInDown"><%= typeof title !== 'undefined' ? title : 'Travel Stories & Experiences' %></h1>
+        <p class="animate__animated animate__fadeInUp">Discover hidden gems and expert tips from fellow travelers</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <!-- Search & Filter Section -->
+    <div class="filter-section animate__animated animate__fadeIn">
+        <form action="/blogs" method="GET" class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <input type="text" name="q" value="<%= (typeof searchField !== 'undefined') ? searchField : '' %>" class="form-control blog-search-inp" placeholder="Search stories, topics...">
+            </div>
+            <div class="col-md-3">
+                <select name="category" class="form-select border-pill">
+                    <option value="">All Categories</option>
+                    <% let currCat = (typeof category !== 'undefined') ? category : '' %>
+                    <option value="Temple" <%= currCat === 'Temple' ? 'selected' : '' %> >Temple</option>
+                    <option value="Nature" <%= currCat === 'Nature' ? 'selected' : '' %>>Nature</option>
+                    <option value="Beach" <%= currCat === 'Beach' ? 'selected' : '' %>>Beach</option>
+                    <option value="City" <%= currCat === 'City' ? 'selected' : '' %>>City</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="location" value="<%= (typeof location !== 'undefined') ? location : '' %>" class="form-control border-pill" placeholder="Location...">
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary rounded-circle p-2 w-100" style="height: 45px; width: 45px !important;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="row g-4" id="blog-grid">
+        <% if (allBlogs.length === 0) { %>
+            <div class="col-12 text-center py-5">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/not-found-4064375-3363936.png" height="200" alt="No results">
+                <h3 class="mt-4">No stories found yet...</h3>
+                <p class="text-muted">Try a different search or be the first to share your story!</p>
+                <a href="/blogs/new" class="btn btn-primary rounded-pill px-4">Write a Blog</a>
+            </div>
+        <% } else { %>
+            <% for(let blog of allBlogs) { %>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="blog-card">
+                        <img src="<%= (blog.images && blog.images.length > 0) ? blog.images[0].url : 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60' %>" class="card-img-top" alt="<%= blog.title %>">
+                        <div class="blog-card-body">
+                            <span class="blog-category"><%= blog.category || 'Travel' %></span>
+                            <h5 class="blog-title"><%= blog.title %></h5>
+                            <p class="blog-desc"><%= blog.description.replace(/<[^>]*>?/gm, '') %></p>
+                            <a href="/blogs/<%= blog._id %>" class="btn btn-link p-0 text-danger fw-bold text-decoration-none">Read More <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                        </div>
+                        <div class="blog-footer">
+                            <div class="author-info">
+                                <i class="fa-solid fa-circle-user fa-lg"></i>
+                                <span><%= blog.author.username %></span>
+                            </div>
+                            <span class="location-tag">
+                                <i class="fa-solid fa-location-dot me-1"></i><%= blog.location %>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        <% } %>
+    </div>
+</div>
+
+<!-- JavaScript for skeleton loading demo if needed -->
+<script>
+    // Simple skeleton UI handling could be added here
+</script>

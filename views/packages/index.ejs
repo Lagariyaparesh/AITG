@@ -1,0 +1,87 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="pkg-listing-header animate__animated animate__fadeIn">
+    <div class="container">
+        <h1>Unforgettable Tour Packages</h1>
+        <p class="text-muted fs-5">Curated experiences for every type of traveler</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="filter-sidebar animate__animated animate__fadeInLeft">
+                <form action="/packages" method="GET">
+                    <h5 class="filter-title">Refine Search</h5>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Category</label>
+                        <select name="category" class="form-select border-0 bg-light">
+                            <option value="">All Categories</option>
+                            <option value="Nature" <%= typeof category !== 'undefined' && category === 'Nature' ? 'selected' : '' %>>Nature</option>
+                            <option value="Cultural" <%= typeof category !== 'undefined' && category === 'Cultural' ? 'selected' : '' %>>Cultural</option>
+                            <option value="Adventure" <%= typeof category !== 'undefined' && category === 'Adventure' ? 'selected' : '' %>>Adventure</option>
+                            <option value="Religious" <%= typeof category !== 'undefined' && category === 'Religious' ? 'selected' : '' %>>Religious</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Max Price: ₹<span id="priceValue"><%= typeof priceRange !== 'undefined' && priceRange ? priceRange : '100000' %></span></label>
+                        <input type="range" name="priceRange" class="form-range accent-danger" min="1000" max="100000" step="1000" 
+                            value="<%= typeof priceRange !== 'undefined' && priceRange ? priceRange : '100000' %>" 
+                            oninput="document.getElementById('priceValue').innerText = this.value">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>₹1k</span>
+                            <span>₹100k</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Duration</label>
+                        <input type="text" name="duration" class="form-control border-0 bg-light" placeholder="e.g. 5 Days" value="<%= typeof duration !== 'undefined' ? duration : '' %>">
+                    </div>
+
+                    <button class="btn btn-danger w-100 rounded-pill fw-bold py-2 shadow-sm">Apply Filters</button>
+                    <a href="/packages" class="btn btn-link w-100 text-muted text-decoration-none mt-2 small">Clear All</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- Package Grid -->
+        <div class="col-lg-9">
+            <% if (allPackages.length === 0) { %>
+                <div class="text-center py-5">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/not-found-4064375-3363936.png" height="200" alt="Not found">
+                    <h3 class="mt-4 fw-bold">No packages found</h3>
+                    <p class="text-muted">Try adjusting your filters to find more adventures.</p>
+                </div>
+            <% } else { %>
+                <div class="row g-4">
+                    <% for(let pkg of allPackages) { %>
+                        <div class="col-md-6">
+                            <div class="pkg-card animate__animated animate__fadeInUp">
+                                <div class="pkg-img-wrapper">
+                                    <img src="<%= (pkg.image && pkg.image.url) ? pkg.image.url : 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80' %>" alt="<%= pkg.title %>">
+                                    <div class="pkg-badge"><%= pkg.category %></div>
+                                    <div class="pkg-price-tag">₹<%= pkg.price.toLocaleString('en-IN') %></div>
+                                </div>
+                                <div class="pkg-content">
+                                    <span class="pkg-duration"><i class="fa-regular fa-calendar-days me-2"></i><%= pkg.duration %></span>
+                                    <h3 class="pkg-title"><%= pkg.title %></h3>
+                                    <p class="text-muted small mb-4 line-clamp-2"><%= pkg.description %></p>
+                                    <div class="d-flex flex-wrap gap-2 mb-4">
+                                        <% for(let i=0; i < Math.min(pkg.places.length, 3); i++) { %>
+                                            <span class="badge bg-light text-dark border-0 rounded-pill px-3"><%= pkg.places[i] %></span>
+                                        <% } %>
+                                    </div>
+                                    <a href="/packages/<%= pkg._id %>" class="btn btn-outline-danger w-100 rounded-pill fw-bold py-2">Explore Package</a>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

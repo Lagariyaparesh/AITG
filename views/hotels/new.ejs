@@ -1,0 +1,44 @@
+<% layout("./layouts/boilerplate") -%>
+
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+        <h2 class="fw-bold mb-4">Add a New Hotel for <%= place.title %></h2>
+        <form action="/places/<%= place._id %>/hotels" method="POST" novalidate class="needs-validation">
+            <div class="mb-3">
+                <label for="name" class="form-label">Hotel Name</label>
+                <input type="text" name="hotel[name]" id="name" placeholder="Enter hotel name" class="form-control" required>
+                <div class="invalid-feedback">Please enter a hotel name.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="price" class="form-label">Price per night</label>
+                <input type="number" name="hotel[price]" id="price" placeholder="Enter price" class="form-control" required>
+                <div class="invalid-feedback">Please enter a valid price.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Image URL</label>
+                <input type="text" name="hotel[image]" id="image" placeholder="Enter image URL" class="form-control" required>
+                <div class="invalid-feedback">Pleas enter an image URL.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" name="hotel[location]" id="location" placeholder="Enter location (e.g. Near Temple)" class="form-control" required>
+                <div class="invalid-feedback">Please enter a location.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="contact" class="form-label">Contact Info</label>
+                <input type="text" name="hotel[contact]" id="contact" placeholder="Enter phone or email" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="hotel[description]" id="description" placeholder="Short description about the hotel" class="form-control" rows="3"></textarea>
+            </div>
+
+            <button class="btn btn-dark add-btn mt-3 mb-5">Add Hotel</button>
+        </form>
+    </div>
+</div>

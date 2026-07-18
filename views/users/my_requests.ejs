@@ -1,0 +1,82 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3 mb-5">
+    <div class="col-12 px-4 px-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold m-0 text-dark">My Requests</h2>
+                <p class="text-muted m-0">Track the status of your place submissions</p>
+            </div>
+            <a href="/places/new" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                <i class="fa-solid fa-plus me-2"></i> Submit New Place
+            </a>
+        </div>
+
+        <% if (items.length === 0) { %>
+            <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+                <i class="fa-solid fa-folder-open fa-3x text-muted mb-3"></i>
+                <h4 class="text-muted">No requests found</h4>
+                <p class="text-secondary">Start contributing by adding your favorite places!</p>
+                <a href="/places/new" class="btn btn-outline-primary mt-2">New Submission</a>
+            </div>
+        <% } else { %>
+            <div class="row g-4">
+                <% for (let item of items) { %>
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 request-card">
+                            <div class="position-relative">
+                                <img src="<%= item.image.url %>" class="card-img-top" alt="<%= item.title %>" style="height: 200px; object-fit: cover;">
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <% if (item.status === 'Pending') { %>
+                                        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill shadow-sm">
+                                            <i class="fa-solid fa-clock me-1"></i> Pending
+                                        </span>
+                                    <% } else if (item.status === 'Approved') { %>
+                                        <span class="badge bg-success px-3 py-2 rounded-pill shadow-sm">
+                                            <i class="fa-solid fa-check me-1"></i> Approved
+                                        </span>
+                                    <% } else { %>
+                                        <span class="badge bg-danger px-3 py-2 rounded-pill shadow-sm">
+                                            <i class="fa-solid fa-xmark me-1"></i> Rejected
+                                        </span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="mb-2">
+                                    <span class="text-primary small fw-bold text-uppercase"><%= item.category %></span >
+                                </div>
+                                <h5 class="card-title fw-bold mb-1"><%= item.title %></h5>
+                                <p class="card-text text-muted small mb-3">
+                                    <i class="fa-solid fa-location-dot me-1"></i> <%= item.location %>
+                                </p>
+                                
+                                <% if (item.status === 'Rejected' && item.rejectionReason) { %>
+                                    <div class="alert alert-danger py-2 px-3 small rounded-3 mb-0">
+                                        <strong>Reason:</strong> <%= item.rejectionReason %>
+                                    </div>
+                                <% } else if (item.status === 'Approved') { %>
+                                    <a href="/places/<%= item._id %>" class="btn btn-sm btn-outline-success w-100 rounded-pill">View in Explore</a>
+                                <% } else { %>
+                                    <div class="text-center py-2 border-top">
+                                        <small class="text-muted italic">Submitted on <%= item.createdAt.toLocaleDateString() %></small>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<style>
+    .request-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .request-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+</style>

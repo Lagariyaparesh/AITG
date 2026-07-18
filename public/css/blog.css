@@ -1,0 +1,347 @@
+:root {
+    --primary-color: #ff385c;
+    --primary-hover: #e31c5f;
+    --background-light: #f8f9fa;
+    --text-dark: #222222;
+    --text-muted: #717171;
+    --card-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    --hover-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+body {
+    background-color: var(--background-light);
+    color: var(--text-dark);
+}
+
+/* Layout adjustments for container */
+.container {
+    max-width: 1200px !important;
+}
+
+/* Navbar Enhancements */
+.nav-link.active {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.blog-header {
+    padding: 80px 0 60px;
+    text-align: center;
+    background: white;
+    border-bottom: 1px solid #ebebeb;
+    margin: -3rem -1rem 40px -1rem; /* Adjusting for boilerplate container spacing */
+}
+
+.blog-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(45deg, #ff385c, #ff8a8a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.blog-header p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+/* Search & Filters */
+.filter-section {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 40px;
+    border: 1px solid #f0f0f0;
+}
+
+.blog-search-inp {
+    border-radius: 50px;
+    padding: 12px 25px;
+    border: 1.5px solid #eee;
+    transition: 0.3s;
+}
+
+.blog-search-inp:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(255, 56, 92, 0.1);
+}
+
+/* Blog Cards */
+.blog-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 100%;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid #f0f0f0;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--hover-shadow);
+}
+
+.blog-card img {
+    height: 240px;
+    width: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.blog-card:hover img {
+    transform: scale(1.05);
+}
+
+.blog-card-body {
+    padding: 24px;
+    flex-grow: 1;
+}
+
+.blog-category {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.blog-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 8px 0 15px;
+    line-height: 1.3;
+    color: var(--text-dark);
+}
+
+.blog-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.blog-footer {
+    padding: 18px 24px;
+    border-top: 1px solid #f5f5f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fafafa;
+}
+
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.location-tag {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Skeleton Loading */
+.skeleton-card {
+    height: 450px;
+    background: white;
+    border-radius: 20px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.skeleton-img {
+    height: 240px;
+    width: 100%;
+    background: #eee;
+}
+
+.skeleton-text {
+    height: 20px;
+    width: 80%;
+    margin: 20px;
+    background: #eee;
+    border-radius: 4px;
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Form Styles */
+.form-card {
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f0f0f0;
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.form-control, .form-select {
+    border-radius: 12px;
+    padding: 12px 18px;
+    border: 1.5px solid #eee;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(255, 56, 92, 0.1);
+}
+
+/* Rich Text Editor height override */
+#editor-container {
+    height: 300px;
+    border-radius: 0 0 12px 12px;
+}
+
+.ql-toolbar {
+    border-radius: 12px 12px 0 0 !important;
+    border-color: #eee !important;
+}
+
+.ql-container {
+    border-color: #eee !important;
+}
+
+/* Detail Page */
+.blog-show-header {
+    margin-bottom: 30px;
+}
+
+.blog-show-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.blog-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-muted);
+}
+
+.blog-detail-img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: var(--hover-shadow);
+    margin-bottom: 40px;
+}
+
+.blog-body-text {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #444;
+}
+
+.interaction-section {
+    padding: 30px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin: 50px 0;
+    display: flex;
+    gap: 30px;
+}
+
+.like-btn-lg {
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.2s;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.like-btn-lg.liked {
+    color: var(--primary-color);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 200px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.1);
+}
+
+.video-player-wrapper {
+    margin: 50px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.comment-input-card {
+    background: #f8f9fa;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 40px;
+}
+
+.comment-list {
+    list-style: none;
+    padding: 0;
+}
+
+.comment-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-author {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.comment-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}

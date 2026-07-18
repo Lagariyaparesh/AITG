@@ -1,0 +1,75 @@
+<% layout("./layouts/boilerplate") -%>
+    <div class="row mt-5 mb-5">
+        <div class="col-10 col-md-8 offset-1 offset-md-2">
+            <div class="card shadow-sm border-0 p-4 p-md-5" style="border-radius: var(--radius-lg);">
+                <div class="card-body">
+                    <h3 class="fw-bold mb-4">Edit Your Place</h3>
+                    <form method="post" action="/places/<%= place._id %>?_method=PUT" class="needs-validation"
+                        novalidate enctype="multipart/form-data">
+
+                        <div class="mb-4">
+                            <label for="title" class="form-label text-muted fw-bold">Title</label>
+                            <input type="text" name="place[title]" id="title" value="<%= place.title %>"
+                                class="form-control" required>
+                            <div class="valid-feedback">Title looks good!</div>
+                            <div class="invalid-feedback">Title required!</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="description" class="form-label text-muted fw-bold">Description</label>
+                            <textarea name="place[description]" id="description" rows="4" class="form-control"
+                                required><%= place.description %></textarea>
+                            <div class="invalid-feedback">Please enter a short description</div>
+                        </div>
+
+                        <div class="mb-4 p-3 bg-light rounded border">
+                            <p class="text-muted fw-bold mb-2">Original Place Image</p>
+                            <img src="<%= place.image.url %>" alt="Current Image" class="img-fluid rounded"
+                                style="max-height: 200px; object-fit: cover;">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="image" class="form-label text-muted fw-bold">Upload New Image (Optional)</label>
+                            <input type="file" name="place[image]" id="image" class="form-control bg-light">
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-5">
+                                <label for="location" class="form-label text-muted fw-bold">Location</label>
+                                <input type="text" name="place[location]" id="location" value="<%= place.location %>"
+                                    class="form-control" required>
+                                <div class="invalid-feedback">Location required!</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="state" class="form-label text-muted fw-bold">State</label>
+                                <input type="text" name="place[state]" id="state" value="<%= place.state %>"
+                                    class="form-control" required>
+                                <div class="invalid-feedback">State required!</div>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="category" class="form-label text-muted fw-bold">Category</label>
+                                <select name="place[category]" id="category" class="form-select" required>
+                                    <option value="Temple" <%=place.category==='Temple' ? 'selected' : '' %>>Temple
+                                    </option>
+                                    <option value="Nature" <%=place.category==='Nature' ? 'selected' : '' %>>Nature
+                                    </option>
+                                    <option value="Beach" <%=place.category==='Beach' ? 'selected' : '' %>>Beach
+                                    </option>
+                                    <option value="City" <%=place.category==='City' ? 'selected' : '' %>>City</option>
+                                </select>
+                                <div class="invalid-feedback">Category required!</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-4 gap-3">
+                            <a href="/places/<%= place._id %>" class="btn btn-outline-secondary px-4 fw-bold"
+                                style="border-radius: var(--radius-md);">Cancel</a>
+                            <button class="btn btn-primary px-5 py-2 fw-bold"
+                                style="border-radius: var(--radius-md);">Update Place</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/script.js"></script>

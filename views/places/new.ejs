@@ -1,0 +1,136 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="row mt-3 mb-5">
+        <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                <h2 class="fw-bold mb-2">Add a New Place</h2>
+                <p class="text-muted mb-4">Share a beautiful destination with our community. All submissions are
+                    reviewed by our team.</p>
+
+                <form action="/places" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="title" class="form-label fw-600">Place Name</label>
+                        <input name="place[title]" id="title" placeholder="e.g. Somnath Temple" type="text"
+                            class="form-control rounded-3 py-2" required>
+                        <div class="invalid-feedback">Please enter a place name.</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="location" class="form-label fw-600">Location</label>
+                            <input name="place[location]" id="location" placeholder="e.g. Veraval" type="text"
+                                class="form-control rounded-3 py-2" required>
+                            <div class="invalid-feedback">Please enter a location.</div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="state" class="form-label fw-600">State</label>
+                            <input name="place[state]" id="state" placeholder="e.g. Gujarat" type="text"
+                                class="form-control rounded-3 py-2" required>
+                            <div class="invalid-feedback">Please enter a state.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="category" class="form-label fw-600">Category</label>
+                        <select name="place[category]" id="category" class="form-select rounded-3 py-2" required>
+                            <option value="" selected disabled>Select a category</option>
+                            <option value="Temple">Temple</option>
+                            <option value="Nature">Nature</option>
+                            <option value="Beach">Beach</option>
+                            <option value="City">City</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a category.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-600">Description</label>
+                        <textarea name="place[description]" rows="5"
+                            placeholder="Describe the beauty and history of this place..."
+                            class="form-control rounded-3" required></textarea>
+                        <div class="invalid-feedback">Please provide a short description.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="image" class="form-label fw-600">Upload Image</label>
+                        <div class="image-upload-container border rounded-3 p-3 text-center bg-light">
+                            <input name="place[image]" type="file" id="imageInput" class="form-control d-none" required
+                                accept="image/*">
+                            <label for="imageInput" class="mb-0 cursor-pointer w-100">
+                                <div id="imagePreviewContainer" class="d-none mb-3">
+                                    <img id="imagePreview" src="#" alt="Preview" class="img-fluid rounded-3 shadow-sm"
+                                        style="max-height: 300px;">
+                                </div>
+                                <div id="uploadPlaceholder">
+                                    <i class="fa-solid fa-cloud-arrow-up fa-3x text-primary mb-3"></i>
+                                    <p class="mb-1 fw-bold">Click to upload or drag and drop</p>
+                                    <p class="text-muted small">PNG, JPG or WEBP (Max. 5MB)</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary py-3 rounded-3 fw-bold shadow-sm">
+                            <i class="fa-solid fa-paper-plane me-2"></i> Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .fw-600 {
+            font-weight: 600;
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        .card {
+            background: #fff;
+        }
+
+        .image-upload-container {
+            border: 2px dashed #dee2e6 !important;
+            transition: all 0.3s ease;
+        }
+
+        .image-upload-container:hover {
+            border-color: var(--primary-color) !important;
+            background: #f8f9fa;
+        }
+    </style>
+
+    <script>
+        // Image Preview Logic
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+
+        imageInput.onchange = evt => {
+            const [file] = imageInput.files;
+            if (file) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreviewContainer.classList.remove('d-none');
+                uploadPlaceholder.classList.add('d-none');
+            }
+        }
+
+        // Bootstrap Validation
+        (() => {
+            'use strict'
+            const forms = document.querySelectorAll('.needs-validation')
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>

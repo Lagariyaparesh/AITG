@@ -1,0 +1,288 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .hero-section {
+        position: relative;
+        height: 80vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        margin-bottom: 4rem;
+        background-color: #000;
+    }
+
+    .hero-slideshow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+
+    .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+    }
+
+    .slide.active {
+        opacity: 1;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 2;
+    }
+
+    .hero-content {
+        text-align: center;
+        color: white;
+        z-index: 3;
+        max-width: 800px;
+        padding: 2rem;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.5rem;
+        font-weight: 400;
+        margin-bottom: 2.5rem;
+        opacity: 0.95;
+    }
+
+    .hero-btns {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+    }
+
+    .btn-hero-primary {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: var(--transition);
+        border: 2px solid var(--primary-color);
+    }
+
+    .btn-hero-primary:hover {
+        background-color: var(--primary-hover);
+        border-color: var(--primary-hover);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 56, 92, 0.3);
+        color: white;
+    }
+
+    .btn-hero-outline {
+        background-color: transparent;
+        color: white;
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: var(--transition);
+        border: 2px solid white;
+    }
+
+    .btn-hero-outline:hover {
+        background-color: white;
+        color: var(--text-color);
+        transform: translateY(-3px);
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        height: 100%;
+        transition: var(--transition);
+        border: 1px solid var(--border-color);
+        text-align: center;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .feature-text {
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 3rem;
+        }
+        .hero-btns {
+            flex-direction: column;
+            gap: 1rem;
+        }
+    }
+</style>
+
+<div class="hero-section">
+    <div class="hero-slideshow">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1664150543913-66f20bf84ba9?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+        <div class="slide" style="background-image: url('https://media.istockphoto.com/id/108126645/photo/asiatic-lion.webp?a=1&b=1&s=612x612&w=0&k=20&c=eDEmzjnfzl7Hl5jI27uKacNTsQh693nXysZQXRWMxdg=')"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1719139962223-f62b591aee2c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Z3VqcmF0fGVufDB8fDB8fHww')"></div>
+        <div class="slide" style="background-image: url('https://plus.unsplash.com/premium_photo-1697730467431-323d86486a4c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dGVtcGxlJTIwZ3VqcmF0fGVufDB8fDB8fHww')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">Experience the Adventure</h1>
+        <p class="hero-subtitle">Discover unique places to stay and explore hidden gems around the Gujrat with AITG.</p>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, 4000);
+    });
+</script>
+
+
+
+<div class="container festival-section">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 class="fw-bold mb-0">Local Festivals This Year</h2>
+        <% if (currUser && currUser.role === 'admin') { %>
+            <a href="/festivals/new" class="btn btn-primary rounded-pill px-4">
+                <i class="fa-solid fa-plus me-2"></i>Add New Festival
+            </a>
+        <% } %>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <% for (let festival of festivals) { %>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="festival-card">
+                    <div class="festival-img-wrapper">
+                        <img src="<%= festival.image.url %>" class="festival-img" alt="<%= festival.name %>">
+                    </div>
+                    <div class="festival-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h3 class="festival-name"><%= festival.name %></h3>
+                            <% if (currUser && currUser.role === 'admin') { %>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-light border rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                        <li><a class="dropdown-item py-2 text-primary" href="/festivals/<%= festival._id %>/edit"><i class="fa-solid fa-pen-to-square me-2"></i>Edit</a></li>
+                                        <li>
+                                            <form method="POST" action="/festivals/<%= festival._id %>?_method=DELETE">
+                                                <button class="dropdown-item py-2 text-danger"><i class="fa-solid fa-trash me-2"></i>Delete</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            <% } %>
+                        </div>
+                        <p class="festival-desc"><%= festival.description %></p>
+                        <div class="festival-info mt-auto">
+                            <p class="festival-location mb-1"><i class="fa-solid fa-location-dot me-2"></i><%= festival.location %></p>
+                            <p class="festival-dates text-muted mb-0"><small><i class="fa-solid fa-calendar-days me-2"></i><%= festival.dates %></small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<div class="container mb-5 mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 class="fw-bold mb-0">Latest Travel Stories</h2>
+        <a href="/blogs" class="btn btn-outline-danger rounded-pill px-4">View All Stories</a>
+    </div>
+
+    <div class="row g-4">
+        <% for(let blog of latestBlogs) { %>
+            <div class="col-12 col-md-4">
+                <div class="blog-card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+                    <img src="<%= (blog.images && blog.images.length > 0) ? blog.images[0].url : 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b' %>" class="card-img-top" alt="<%= blog.title %>" style="height: 220px; object-fit: cover;">
+                    <div class="blog-card-body p-4">
+                        <span class="blog-category text-danger text-uppercase small fw-bold mb-2 d-block"><%= blog.category || 'Travel' %></span>
+                        <h4 class="blog-title h5 fw-bold mb-3 text-dark"><%= blog.title %></h4>
+                        <p class="blog-desc text-muted mb-4" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;"><%= blog.description.replace(/<[^>]*>?/gm, '') %></p>
+                        <a href="/blogs/<%= blog._id %>" class="text-danger fw-bold text-decoration-none">Read More <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+<div class="container mb-5">
+    <h2 class="text-center mb-5 fw-bold">Why Choose AITG?</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fa-solid fa-earth-americas feature-icon"></i>
+                <h3 class="feature-title">Gujrat Reach</h3>
+                <p class="feature-text">Access unique destinations across the Gujrat, from bustling cities to serene escapes.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fa-solid fa-shield-heart feature-icon"></i>
+                <h3 class="feature-title">Verified Places</h3>
+                <p class="feature-text">Every place on our platform is verified for quality and safety, ensuring you have the best experience.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fa-solid fa-bolt-lightning feature-icon"></i>
+                <h3 class="feature-title">Easy exploring</h3>
+                <p class="feature-text">Explore unique places in minutes with our streamlined and easy process.</p>
+            </div>
+        </div>
+    </div>
+</div>
